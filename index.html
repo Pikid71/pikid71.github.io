@@ -11,18 +11,20 @@
                 margin: 0;
                 padding: 0;
                 transition: all 0.3s ease;
+                box-sizing: border-box;
             }
             body {
                 background: rgb(16, 16, 16);
                 color: white;
                 display: grid;
                 place-items: center;
-                height: 100vh;
+                min-height: 100vh;
+                padding: 24px 16px;
             }
             .cont{
                 border: 1px solid gray;
                 border-radius: 24px;
-                width: 50%;
+                width: min(720px, 100%);
                 height: fit-content;
                 padding: 20px;
                 background: rgb(8,8,8);
@@ -75,6 +77,10 @@
                 border: 1px solid #555;
                 cursor: wait;
             }
+            button:focus-visible, a:focus-visible{
+                outline: 2px solid rgb(0, 200, 0);
+                outline-offset: 3px;
+            }
             .card{
                 border: 1px solid gray;
                 border-radius: 24px;
@@ -110,9 +116,27 @@
             }
             .main-section{
                 margin: 0;
-                width: 80%;
+                width: 100%;
                 height: auto;
                 padding: 20px;
+            }
+            .save-contact{
+                display: inline-block;
+                margin: 8px 0 12px;
+                padding: 12px 18px;
+                border: 1px solid rgb(0, 200, 0);
+                border-radius: 8px;
+                background: rgb(0, 200, 0);
+                color: rgb(8, 8, 8);
+                font-family: 'Courier New', Courier, monospace;
+                font-weight: bold;
+                text-align: center;
+                text-decoration: none;
+            }
+            .save-contact:hover{
+                background: transparent;
+                color: rgb(0, 200, 0);
+                text-decoration: none;
             }
             .status-icon{
                 width: 20px;
@@ -150,6 +174,29 @@
                 height: 100%;
                 background: rgb(0, 200, 0);
                 width: 0%;
+            }
+            @media (max-width: 600px){
+                .cont{
+                    padding: 16px;
+                    border-radius: 18px;
+                }
+                .header{
+                    align-items: center;
+                }
+                h1{
+                    font-size: clamp(24px, 8vw, 36px);
+                }
+                .nav{
+                    display: grid;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+                .main-section{
+                    padding: 12px 0;
+                }
+                .card{
+                    padding: 14px;
+                    border-radius: 18px;
+                }
             }
         </style>
     </head>
@@ -256,18 +303,37 @@
             </div>
             <div class="main-section" id="section_contact">
                 <p id="contact-desc" class="desc">Feel free to reach out to me!</p>
+                <a class="save-contact" href="aashish.vcf" download="Aashish.vcf">Save contact</a>
+                <div class="card">
+                    <div class="holder">
+                        <h2>Phone</h2>
+                        <p class="desc"><a href="tel:9713087217">9713087217</a></p>
+                    </div>
+                </div>
                 <div class="card">
                     <div class="holder">
                         <h2 id="contact">Email</h2>
-                        <p class="desc">me@pikid71.me</p>
+                        <p class="desc"><a href="mailto:me@pikid71.me">me@pikid71.me</a></p>
                     </div>
-                    <a class="link" href="mailto:me@pikid71.me" target="_blank" rel="noopener noreferrer">
+                    <a class="link" href="mailto:me@pikid71.me" aria-label="Email Aashish">
                         <svg xmlns="http://w3.org" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px; vertical-align: middle;">
                             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                             <polyline points="15 3 21 3 21 9"></polyline>
                             <line x1="10" y1="14" x2="21" y2="3"></line>
                         </svg>
                     </a>
+                </div>
+                <div class="card">
+                    <div class="holder">
+                        <h2>Work</h2>
+                        <p class="desc">Infrared</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="holder">
+                        <h2>Website</h2>
+                        <p class="desc"><a href="https://pikid71.me" target="_blank" rel="noopener noreferrer">pikid71.me</a></p>
+                    </div>
                 </div>
                 <div class="card">
                     <div class="holder">
